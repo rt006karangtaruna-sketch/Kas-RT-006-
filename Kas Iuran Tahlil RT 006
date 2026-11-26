@@ -1,0 +1,1995 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pencatatan Iuran Kas Mingguan (Hari Kamis) - Bendahara</title>
+    <style>
+        /* =====================================================================
+           VARIABEL DESAIN & RESET DASAR (100% OFFLINE TANPA KETERGANTUNGAN LUAR)
+           ===================================================================== */
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --border-dark: #334155;
+            --primary: #15803d;
+            --primary-hover: #166534;
+            --primary-light: #dcfce7;
+            --accent: #d97706;
+            --accent-hover: #b45309;
+            --accent-light: #fef3c7;
+            --header-cream: #fde68a;
+            --header-cream-soft: #fef3c7;
+            --total-blue: #0284c7;
+            --total-blue-soft: #e0f2fe;
+            --grand-yellow: #fde047;
+            --danger: #dc2626;
+            --danger-hover: #b91c1c;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 14px;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+            --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+            --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* =====================================================================
+           HEADER & LOGO KOP
+           ===================================================================== */
+        .app-header {
+            background: linear-gradient(135deg, #0f391b 0%, #15803d 100%);
+            color: #ffffff;
+            padding: 16px 20px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .header-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand-container {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-img {
+            width: 54px;
+            height: 54px;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 50%;
+            padding: 2px;
+            border: 2px solid #fde047;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+
+        .brand-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            line-height: 1.25;
+        }
+
+        .brand-subtitle {
+            font-size: 0.82rem;
+            color: #dcfce7;
+            margin-top: 2px;
+            font-weight: 500;
+        }
+
+        .header-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* =====================================================================
+           TOMBOL & INPUT STANDAR
+           ===================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 9px 14px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.05s ease, box-shadow 0.15s ease;
+            user-select: none;
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+        }
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-accent {
+            background-color: #f59e0b;
+            color: #0f172a;
+        }
+        .btn-accent:hover {
+            background-color: #d97706;
+        }
+
+        .btn-light {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+        .btn-light:hover {
+            background-color: rgba(255, 255, 255, 0.24);
+        }
+
+        .btn-outline {
+            background-color: #ffffff;
+            color: var(--text-main);
+            border-color: var(--border-color);
+        }
+        .btn-outline:hover {
+            background-color: #f8fafc;
+        }
+
+        .btn-danger {
+            background-color: var(--danger);
+            color: #ffffff;
+        }
+        .btn-danger:hover {
+            background-color: var(--danger-hover);
+        }
+
+        .btn-danger-ghost {
+            background-color: transparent;
+            color: var(--danger);
+            border-color: transparent;
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+        .btn-danger-ghost:hover {
+            background-color: #fee2e2;
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 8px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            background-color: #ffffff;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .input-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+        }
+
+        /* =====================================================================
+           KONTEN UTAMA & PANEL KONTROL
+           ===================================================================== */
+        .container {
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            flex: 1;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        /* Form Tambah Warga */
+        .add-member-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .add-member-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .add-member-row .input-control {
+            flex: 1 1 240px;
+        }
+
+        .bulk-panel {
+            margin-top: 8px;
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-color);
+        }
+
+        .bulk-panel textarea {
+            width: 100%;
+            min-height: 92px;
+            padding: 9px 11px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.875rem;
+            resize: vertical;
+            margin-bottom: 8px;
+        }
+
+        .bulk-panel textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+        }
+
+        /* Ringkasan Statistik */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .stat-box {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 14px 16px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+        }
+
+        .stat-value {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-top: 4px;
+            color: var(--text-main);
+        }
+
+        .stat-value.money {
+            color: var(--primary);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #22c55e;
+        }
+
+        /* Toast Banner */
+        .toast-banner {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 11px 16px;
+            border-radius: var(--radius-sm);
+            font-size: 0.875rem;
+            font-weight: 500;
+            box-shadow: var(--shadow-md);
+            z-index: 1200;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            pointer-events: none;
+            max-width: 360px;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .toast-banner.error {
+            background-color: var(--danger);
+        }
+
+        /* =====================================================================
+           TABEL IURAN MINGGUAN (4 KAMIS)
+           ===================================================================== */
+        .table-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        table.iuran-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 860px;
+            font-size: 0.88rem;
+        }
+
+        table.iuran-table th,
+        table.iuran-table td {
+            border: 1px solid #94a3b8;
+            padding: 6px 8px;
+            vertical-align: middle;
+        }
+
+        .th-no {
+            width: 48px;
+            text-align: center;
+            background-color: var(--header-cream);
+            font-weight: 800;
+        }
+
+        .th-nama {
+            min-width: 190px;
+            background-color: var(--header-cream);
+            font-weight: 800;
+            text-align: left;
+        }
+
+        .th-kamis-top {
+            min-width: 132px;
+            background-color: var(--header-cream-soft);
+            text-align: center;
+        }
+
+        .th-kamis-sub {
+            background-color: #fef9c3;
+            text-align: center;
+            font-size: 0.78rem;
+        }
+
+        .kamis-badge {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #78350f;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .header-input {
+            width: 100%;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            padding: 3px 5px;
+            text-align: center;
+            font-family: inherit;
+            background-color: rgba(255, 255, 255, 0.65);
+        }
+
+        .header-input.collector {
+            font-weight: 700;
+            color: #b91c1c;
+            font-size: 0.85rem;
+        }
+
+        .header-input.date-field {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.78rem;
+        }
+
+        .header-input:hover,
+        .header-input:focus {
+            background-color: #ffffff;
+            border-color: #d97706;
+            outline: none;
+        }
+
+        .th-total-top {
+            min-width: 135px;
+            background-color: var(--total-blue);
+            color: #ffffff;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        .th-total-sub {
+            background-color: #0369a1;
+            color: #ffffff;
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .th-aksi {
+            width: 68px;
+            text-align: center;
+            background-color: #e2e8f0;
+            font-weight: 800;
+        }
+
+        tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .td-no {
+            text-align: center;
+            font-weight: 600;
+            color: #475569;
+            background-color: #f8fafc;
+        }
+
+        .member-name-input {
+            width: 100%;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            padding: 4px 6px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-transform: uppercase;
+            color: #0f172a;
+            background: transparent;
+        }
+
+        .member-name-input:hover,
+        .member-name-input:focus {
+            background-color: #ffffff;
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .td-kamis {
+            background-color: #ffffff;
+            cursor: pointer;
+            transition: background-color 0.12s ease;
+        }
+
+        .td-kamis:hover {
+            background-color: #fffbeb;
+        }
+
+        .kamis-cell-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+        }
+
+        .rp-prefix {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #64748b;
+            user-select: none;
+        }
+
+        .amount-input {
+            width: 100%;
+            border: 1px solid transparent;
+            border-radius: 4px;
+            padding: 3px 4px;
+            text-align: right;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.86rem;
+            color: #0f172a;
+            background: transparent;
+            -moz-appearance: textfield;
+        }
+
+        .amount-input::-webkit-outer-spin-button,
+        .amount-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .amount-input:hover,
+        .amount-input:focus {
+            background-color: #ffffff;
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .td-row-total {
+            text-align: right;
+            font-weight: 800;
+            color: #0f172a;
+            background-color: var(--total-blue-soft);
+            white-space: nowrap;
+        }
+
+        .td-aksi {
+            text-align: center;
+            background-color: #f8fafc;
+        }
+
+        .empty-row-cell {
+            text-align: center;
+            padding: 32px 16px !important;
+            color: var(--text-muted);
+            font-style: italic;
+            background-color: #fafafa;
+        }
+
+        tfoot tr.footer-total-row td {
+            background-color: var(--header-cream);
+            font-weight: 800;
+            color: #0f172a;
+            padding: 9px 8px;
+            border-top: 2px solid #475569;
+        }
+
+        tfoot td.col-sum {
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        tfoot td.grand-total-cell {
+            text-align: right;
+            background-color: var(--grand-yellow) !important;
+            font-size: 0.98rem;
+            font-weight: 900;
+            color: #0f172a;
+            border: 2px solid #ca8a04 !important;
+            white-space: nowrap;
+        }
+
+        /* =====================================================================
+           MODAL DIALOG
+           ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 1000;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background-color: #ffffff;
+            border-radius: var(--radius-lg);
+            max-width: 420px;
+            width: 100%;
+            padding: 20px;
+            box-shadow: 0 20px 35px rgba(15, 23, 42, 0.25);
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 1.35rem;
+            line-height: 1;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 2px 6px;
+        }
+
+        .modal-close:hover {
+            color: var(--text-main);
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 12px 0 16px;
+        }
+
+        .quick-btn {
+            padding: 8px 6px;
+            border-radius: var(--radius-sm);
+            border: 1px solid #86efac;
+            background-color: var(--primary-light);
+            color: #14532d;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+
+        .quick-btn:hover {
+            background-color: #bbf7d0;
+        }
+
+        .quick-btn.clear-btn {
+            background-color: #f1f5f9;
+            border-color: #cbd5e1;
+            color: #334155;
+        }
+
+        .quick-btn.clear-btn:hover {
+            background-color: #e2e8f0;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .info-box {
+            background-color: #fffbeb;
+            border: 1px solid #fcd34d;
+            color: #78350f;
+            border-radius: var(--radius-sm);
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            margin-top: 12px;
+        }
+
+        /* =====================================================================
+           KOP CETAK & ATURAN PRINT PDF RESMI (DENGAN LOGO)
+           ===================================================================== */
+        .print-header,
+        .print-footer-sign {
+            display: none;
+        }
+
+        .app-footer {
+            text-align: center;
+            padding: 14px 20px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            background-color: #ffffff;
+        }
+
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10pt;
+            }
+
+            .no-print,
+            .toast-banner,
+            .modal-backdrop,
+            .app-footer {
+                display: none !important;
+            }
+
+            .container {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .table-card {
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+
+            .table-responsive {
+                overflow: visible !important;
+            }
+
+            table.iuran-table {
+                min-width: 0 !important;
+                width: 100% !important;
+                font-size: 9.5pt;
+            }
+
+            table.iuran-table th,
+            table.iuran-table td {
+                border: 1px solid #000000 !important;
+                padding: 4px 6px !important;
+            }
+
+            .th-no,
+            .th-nama,
+            .th-kamis-top,
+            .th-kamis-sub,
+            tfoot tr.footer-total-row td {
+                background-color: #fef3c7 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .th-total-top,
+            .th-total-sub {
+                background-color: #0284c7 !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .td-row-total {
+                background-color: #e0f2fe !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            tfoot td.grand-total-cell {
+                background-color: #fde047 !important;
+                border: 1.5px solid #000000 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .header-input,
+            .member-name-input,
+            .amount-input {
+                border: none !important;
+                background: transparent !important;
+                padding: 0 !important;
+            }
+
+            /* KOP SURAT PRINT PDF RESMI DENGAN LOGO */
+            .print-header {
+                display: block !important;
+                margin-bottom: 14px;
+                padding-bottom: 10px;
+                border-bottom: 3px double #000000;
+            }
+
+            .print-kop-wrapper {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 16px;
+                text-align: center;
+            }
+
+            .print-kop-logo {
+                width: 68px;
+                height: 68px;
+                object-fit: contain;
+                flex-shrink: 0;
+            }
+
+            .print-kop-text h2 {
+                font-size: 13pt;
+                font-weight: 800;
+                margin-bottom: 2px;
+                letter-spacing: 0.02em;
+                text-transform: uppercase;
+            }
+
+            .print-kop-text h1 {
+                font-size: 15pt;
+                font-weight: 900;
+                color: #000000;
+                margin-bottom: 2px;
+                letter-spacing: 0.03em;
+            }
+
+            .print-kop-text p {
+                font-size: 9.5pt;
+                font-weight: 600;
+                color: #333333;
+            }
+
+            .print-period-bar {
+                text-align: center;
+                font-size: 10pt;
+                font-weight: 700;
+                margin-top: 8px;
+                padding: 3px 0;
+                background-color: #f1f5f9;
+                border: 1px solid #cbd5e1;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .print-footer-sign {
+                display: block !important;
+                margin-top: 28px;
+                page-break-inside: avoid;
+            }
+
+            .sign-grid {
+                display: flex;
+                justify-content: space-between;
+                text-align: center;
+                gap: 32px;
+            }
+
+            .sign-col {
+                flex: 1;
+            }
+
+            .sign-space {
+                height: 64px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER APLIKASI UTAMA (MENAMPILKAN LOGO RT/RW DUSUN TOMAN) -->
+    <header class="app-header no-print">
+        <div class="header-inner">
+            <div class="brand-container">
+                <input type="file" id="logoFileInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)">
+                <img id="appHeaderLogo" class="logo-img" alt="Logo RT 006 Dusun Toman" title="Klik untuk mengganti gambar logo secara kustom" onclick="document.getElementById('logoFileInput').click()">
+                <div>
+                    <div class="brand-title">PENCATATAN IURAN KAS MINGGUAN (HARI KAMIS)</div>
+                    <div class="brand-subtitle">RT 006 / RW 001 DUSUN TOMAN &bull; Desa Banjarsari, Manyar-Gresik</div>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button type="button" class="btn btn-light btn-sm" onclick="manualSaveNotify()">
+                    Simpan Sekarang
+                </button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="openPrintModal()">
+                    Cetak / Simpan PDF
+                </button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="resetCurrentMonth()">
+                    Reset / Bulan Baru
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="container">
+
+        <!-- PENGATURAN PERIODE & NOMINAL POKOK -->
+        <section class="card no-print" aria-label="Pengaturan Periode Kas">
+            <div class="controls-grid">
+                <div class="field-group">
+                    <label for="monthPicker">Periode Bulan &amp; Tahun</label>
+                    <input type="month" id="monthPicker" class="input-control" onchange="handlePeriodChange()">
+                </div>
+
+                <div class="field-group">
+                    <label for="baseTariffInput">Iuran Pokok per Kamis (Kelipatan 5.000)</label>
+                    <input type="number" id="baseTariffInput" class="input-control" step="5000" min="5000" value="5000" onchange="handleBaseTariffChange()">
+                </div>
+
+                <div class="field-group">
+                    <label for="monthSelectorQuick">Pilih Arsip Bulan Tersimpan</label>
+                    <select id="monthSelectorQuick" class="input-control" onchange="selectSavedMonth(this.value)">
+                        <option value="">-- Periode Aktif --</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- FORM TAMBAH WARGA -->
+        <section class="card no-print" aria-label="Tambah Warga">
+            <div class="add-member-bar">
+                <div class="field-group" style="margin-bottom: 0;">
+                    <label for="newMemberNameInput">Tambah Nama Warga Baru</label>
+                </div>
+                <div class="add-member-row">
+                    <input
+                        type="text"
+                        id="newMemberNameInput"
+                        class="input-control"
+                        placeholder="Ketik nama warga, lalu tekan Enter atau klik Tambah Warga..."
+                        onkeydown="handleNewMemberKeydown(event)"
+                    >
+                    <button type="button" id="btnAddMember" class="btn btn-primary" onclick="addSingleMember()">
+                        + Tambah Warga
+                    </button>
+                    <button type="button" id="btnToggleBulk" class="btn btn-outline" onclick="toggleBulkPanel()">
+                        Tambah Banyak Nama
+                    </button>
+                </div>
+
+                <div id="bulkAddPanel" class="bulk-panel" style="display: none;">
+                    <label for="bulkMemberTextarea" style="display:block; font-size:0.8rem; font-weight:700; color:var(--text-muted); margin-bottom:6px;">
+                        Tempel / ketik beberapa nama warga (satu nama per baris):
+                    </label>
+                    <textarea
+                        id="bulkMemberTextarea"
+                        placeholder="Contoh:&#10;SUN'AN&#10;SUNARTO&#10;FAUZI"
+                    ></textarea>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addBulkMembers()">
+                            Simpan Semua Nama ke Tabel
+                        </button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleBulkPanel(false)">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RINGKASAN STATISTIK -->
+        <section class="stats-grid no-print" aria-label="Ringkasan Kas">
+            <div class="stat-box">
+                <div class="stat-label">Total Kas Terkumpul</div>
+                <div class="stat-value money" id="statGrandTotal">Rp 0</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Jumlah Warga Tercatat</div>
+                <div class="stat-value" id="statMemberCount">0 Orang</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Iuran Pokok / Kamis</div>
+                <div class="stat-value" id="statBaseTariff">Rp 5.000</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-label">Penyimpanan Lokal</div>
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span id="storageStatusText">Aktif (Offline)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- KOP RESMI SURAT CETAK PDF DENGAN LOGO DUSUN TOMAN -->
+        <div class="print-header">
+            <div class="print-kop-wrapper">
+                <img id="printHeaderLogo" class="print-kop-logo" alt="Logo RT 006 Dusun Toman">
+                <div class="print-kop-text">
+                    <h2>PENGURUS KAS IURAN WARGA</h2>
+                    <h1>RT 006 / RW 001 DUSUN TOMAN</h1>
+                    <p>Desa Banjarsari, Kecamatan Manyar, Kabupaten Gresik - Jawa Timur</p>
+                </div>
+            </div>
+            <div class="print-period-bar" id="printPeriodLabel">
+                LAPORAN PENCATATAN IURAN KAS MINGGUAN (HARI KAMIS) &bull; PERIODE: -
+            </div>
+        </div>
+
+        <!-- TABEL UTAMA PENCATATAN IURAN -->
+        <section class="table-card" aria-label="Tabel Iuran Warga">
+            <div class="table-responsive">
+                <table class="iuran-table" id="iuranTable">
+                    <thead>
+                        <tr>
+                            <th class="th-no" rowspan="2">NO</th>
+                            <th class="th-nama" rowspan="2">NAMA WARGA</th>
+
+                            <!-- Kamis 1 -->
+                            <th class="th-kamis-top">
+                                <span class="kamis-badge">Kamis 1</span>
+                                <input
+                                    type="text"
+                                    id="collector_0"
+                                    class="header-input collector"
+                                    placeholder="Nama Penarik"
+                                    aria-label="Nama penarik Kamis 1"
+                                    onchange="updateHeaderMeta()"
+                                >
+                            </th>
+
+                            <!-- Kamis 2 -->
+                            <th class="th-kamis-top">
+                                <span class="kamis-badge">Kamis 2</span>
+                                <input
+                                    type="text"
+                                    id="collector_1"
+                                    class="header-input collector"
+                                    placeholder="Nama Penarik"
+                                    aria-label="Nama penarik Kamis 2"
+                                    onchange="updateHeaderMeta()"
+                                >
+                            </th>
+
+                            <!-- Kamis 3 -->
+                            <th class="th-kamis-top">
+                                <span class="kamis-badge">Kamis 3</span>
+                                <input
+                                    type="text"
+                                    id="collector_2"
+                                    class="header-input collector"
+                                    placeholder="Nama Penarik"
+                                    aria-label="Nama penarik Kamis 3"
+                                    onchange="updateHeaderMeta()"
+                                >
+                            </th>
+
+                            <!-- Kamis 4 -->
+                            <th class="th-kamis-top">
+                                <span class="kamis-badge">Kamis 4</span>
+                                <input
+                                    type="text"
+                                    id="collector_3"
+                                    class="header-input collector"
+                                    placeholder="Nama Penarik"
+                                    aria-label="Nama penarik Kamis 4"
+                                    onchange="updateHeaderMeta()"
+                                >
+                            </th>
+
+                            <th class="th-total-top">
+                                <span style="display:block; font-size:0.7rem; font-weight:500; opacity:0.92;">4x Kamis (@ <span id="headerTariffHint">5.000</span>)</span>
+                                <span id="headerTarget4x">20.000</span>
+                            </th>
+
+                            <th class="th-aksi no-print" rowspan="2">HAPUS</th>
+                        </tr>
+
+                        <tr>
+                            <th class="th-kamis-sub">
+                                <input
+                                    type="text"
+                                    id="date_0"
+                                    class="header-input date-field"
+                                    placeholder="Tgl (dd/mm/yyyy)"
+                                    aria-label="Tanggal Kamis 1"
+                                    onchange="updateHeaderMeta()"
+                                >
+                            </th>
+                            <th class="th-kamis-sub">
+                                <input
+                                    type="text"
+                                    id="date_1"
+                                    class="header-input date-field"
+                                    placeholder="Tgl (dd/mm/yyyy)"
+                                    aria-label="Tanggal Kamis 2"
+                                    onchange="updateHeaderMeta()"
+                                >
+                            </th>
+                            <th class="th-kamis-sub">
+                                <input
+                                    type="text"
+                                    id="date_2"
+                                    class="header-input date-field"
+                                    placeholder="Tgl (dd/mm/yyyy)"
+                                    aria-label="Tanggal Kamis 3"
+                                    onchange="updateHeaderMeta()"
+                                >
+                            </th>
+                            <th class="th-kamis-sub">
+                                <input
+                                    type="text"
+                                    id="date_3"
+                                    class="header-input date-field"
+                                    placeholder="Tgl (dd/mm/yyyy)"
+                                    aria-label="Tanggal Kamis 4"
+                                    onchange="updateHeaderMeta()"
+                                >
+                            </th>
+                            <th class="th-total-sub">TOTAL</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tableBody">
+                        <!-- Baris warga dirender otomatis -->
+                    </tbody>
+
+                    <tfoot>
+                        <tr class="footer-total-row">
+                            <td colspan="2" style="text-align:center;">TOTAL PER KAMIS</td>
+                            <td class="col-sum" id="sumKamis_0">Rp 0</td>
+                            <td class="col-sum" id="sumKamis_1">Rp 0</td>
+                            <td class="col-sum" id="sumKamis_2">Rp 0</td>
+                            <td class="col-sum" id="sumKamis_3">Rp 0</td>
+                            <td class="grand-total-cell" id="grandTotalDisplay">Rp 0</td>
+                            <td class="no-print" style="background:#f1f5f9;"></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+
+        <!-- AREA TANDA TANGAN SAAT DICETAK -->
+        <div class="print-footer-sign">
+            <div class="sign-grid">
+                <div class="sign-col">
+                    <p>Mengetahui,<br><strong>Ketua RT 006 / RW 001</strong></p>
+                    <div class="sign-space"></div>
+                    <p>( .......................................... )</p>
+                </div>
+                <div class="sign-col">
+                    <p>Dibuat Oleh,<br><strong>Bendahara Kas</strong></p>
+                    <div class="sign-space"></div>
+                    <p>( .......................................... )</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="app-footer no-print">
+        Aplikasi Kas Bendahara Mingguan &bull; RT 006 / RW 001 Dusun Toman, Desa Banjarsari, Manyar-Gresik &bull; Full Offline &amp; Auto Save.
+    </footer>
+
+    <!-- MODAL INPUT NOMINAL KELIPATAN RP 5.000 -->
+    <div id="amountModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="amountModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div>
+                    <h2 class="modal-title" id="amountModalTitle">Input Iuran Kamis</h2>
+                    <div style="font-size:0.78rem; color:var(--text-muted);" id="amountModalSubtitle">-</div>
+                </div>
+                <button type="button" class="modal-close" onclick="closeAmountModal()" aria-label="Tutup">&times;</button>
+            </div>
+
+            <div class="field-group">
+                <label for="modalAmountInput">Nominal Iuran (Kelipatan Rp 5.000)</label>
+                <input
+                    type="number"
+                    id="modalAmountInput"
+                    class="input-control"
+                    step="5000"
+                    min="0"
+                    style="font-size:1.1rem; font-weight:700;"
+                    onkeydown="handleModalAmountKeydown(event)"
+                >
+            </div>
+
+            <div style="font-size:0.75rem; font-weight:700; color:var(--text-muted); margin-top:12px;">
+                Tombol Cepat Kelipatan Rp 5.000:
+            </div>
+            <div class="quick-grid">
+                <button type="button" class="quick-btn clear-btn" onclick="setQuickAmount(0)">Kosong (0)</button>
+                <button type="button" class="quick-btn" onclick="setQuickAmount(5000)">Rp 5.000</button>
+                <button type="button" class="quick-btn" onclick="setQuickAmount(10000)">Rp 10.000</button>
+                <button type="button" class="quick-btn" onclick="setQuickAmount(15000)">Rp 15.000</button>
+                <button type="button" class="quick-btn" onclick="setQuickAmount(20000)">Rp 20.000</button>
+                <button type="button" class="quick-btn" onclick="setQuickAmount(25000)">Rp 25.000</button>
+                <button type="button" class="quick-btn" onclick="setQuickAmount(30000)">Rp 30.000</button>
+                <button type="button" class="quick-btn" onclick="setQuickAmount(50000)">Rp 50.000</button>
+                <button type="button" class="quick-btn" onclick="setQuickAmount(100000)">Rp 100.000</button>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline btn-sm" onclick="closeAmountModal()">Batal</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveAmountFromModal()">Simpan Nominal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL PENGATURAN CETAK & EXPORT PDF -->
+    <div id="printModal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="printModalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 class="modal-title" id="printModalTitle">Pengaturan Cetak &amp; Simpan PDF</h2>
+                <button type="button" class="modal-close" onclick="closePrintModal()" aria-label="Tutup">&times;</button>
+            </div>
+
+            <div class="field-group" style="margin-bottom:12px;">
+                <label for="paperSizeSelect">Ukuran Kertas</label>
+                <select id="paperSizeSelect" class="input-control">
+                    <option value="A4">A4 (210 &times; 297 mm)</option>
+                    <option value="F4">F4 / Folio (215 &times; 330 mm)</option>
+                    <option value="Letter">Letter (8.5 &times; 11 in)</option>
+                    <option value="Legal">Legal (8.5 &times; 14 in)</option>
+                </select>
+            </div>
+
+            <div class="field-group">
+                <label for="orientationSelect">Orientasi Halaman</label>
+                <select id="orientationSelect" class="input-control">
+                    <option value="portrait">Portrait (Tegak)</option>
+                    <option value="landscape">Landscape (Mendatar)</option>
+                </select>
+            </div>
+
+            <div class="info-box">
+                <strong>Tips PDF:</strong> Pilih opsi printer <strong>"Save as PDF"</strong> atau <strong>"Simpan sebagai PDF"</strong> pada dialog browser Anda.
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline btn-sm" onclick="closePrintModal()">Batal</button>
+                <button type="button" class="btn btn-accent btn-sm" onclick="triggerPrint()">Cetak Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI -->
+    <div id="toastBanner" class="toast-banner no-print" role="status" aria-live="polite"></div>
+
+    <script>
+        /* =====================================================================
+           EMBEDDED LOGO RT 006 / RW 001 DUSUN TOMAN (CANVAS / SVG GENERATOR)
+           100% OFFLINE TANPA KETERGANTUNGAN GAMBAR LUAR
+           ===================================================================== */
+        const DEFAULT_LOGO_SVG = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 550" width="500" height="550">
+            <path d="M 250 15 L 470 120 L 400 490 L 100 490 L 30 120 Z" fill="#0b2812" stroke="#d97706" stroke-width="12" />
+            <path d="M 250 28 L 454 126 L 388 476 L 112 476 L 46 126 Z" fill="none" stroke="#fde047" stroke-width="6" />
+            <text x="250" y="85" font-family="Arial, sans-serif" font-weight="900" font-size="28" fill="#15803d" text-anchor="middle" stroke="#ffffff" stroke-width="2">RT 006 / RW 001</text>
+            <text x="250" y="125" font-family="Arial, sans-serif" font-weight="900" font-size="34" fill="#15803d" text-anchor="middle" stroke="#ffffff" stroke-width="2">DUSUN TOMAN</text>
+            
+            <circle cx="250" cy="240" r="85" fill="#fef08a" />
+            <path d="M 120 380 Q 250 300 380 380 Q 250 440 120 380 Z" fill="#22c55e" />
+            
+            <!-- Ikan Biru -->
+            <path d="M 320 220 C 370 230 420 300 380 380 C 360 340 330 300 320 220 Z" fill="#0284c7" stroke="#ffffff" stroke-width="3"/>
+            <circle cx="360" cy="250" r="6" fill="#ffffff" />
+            <circle cx="360" cy="250" r="3" fill="#000000" />
+            
+            <!-- Padi Kuning -->
+            <path d="M 80 380 Q 120 220 180 160" fill="none" stroke="#eab308" stroke-width="8" stroke-linecap="round" />
+            <circle cx="160" cy="180" r="10" fill="#fde047" />
+            <circle cx="140" cy="210" r="10" fill="#fde047" />
+            <circle cx="120" cy="240" r="10" fill="#fde047" />
+            <circle cx="105" cy="270" r="10" fill="#fde047" />
+
+            <!-- Pendopo / Gazebo Rukun -->
+            <polygon points="250,210 210,250 290,250" fill="#15803d" stroke="#ffffff" stroke-width="2"/>
+            <rect x="220" y="250" width="60" height="35" fill="#166534" stroke="#ffffff" stroke-width="2" />
+
+            <!-- Simbol Orang Bergandengan -->
+            <circle cx="250" cy="285" r="12" fill="#0284c7" />
+            <circle cx="215" cy="295" r="10" fill="#eab308" />
+            <circle cx="285" cy="295" r="10" fill="#22c55e" />
+            <path d="M 190 320 Q 250 290 310 320 Q 250 350 190 320 Z" fill="#047857" />
+
+            <!-- Pita & Teks Guyub Rembuk Rukun -->
+            <path d="M 150 420 Q 250 400 350 420 L 340 445 Q 250 425 160 445 Z" fill="#15803d" stroke="#fde047" stroke-width="3" />
+            <text x="250" y="437" font-family="Georgia, serif" font-style="italic" font-weight="bold" font-size="19" fill="#ffffff" text-anchor="middle">Guyub, Rembuk, Rukun</text>
+
+            <!-- Teks Desa Banjarsari Manyar-Gresik -->
+            <path id="textPathKop" d="M 90 455 Q 250 540 410 455" fill="none" />
+            <text font-family="Arial, sans-serif" font-weight="bold" font-size="21" fill="#ffffff">
+                <textPath href="#textPathKop" startOffset="50%" text-anchor="middle">
+                    Desa Banjarsari, Manyar-Gresik
+                </textPath>
+            </text>
+        </svg>
+        `;
+
+        function getLogoDataUri() {
+            const savedLogo = localStorage.getItem('kas_custom_logo_base64');
+            if (savedLogo) return savedLogo;
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(DEFAULT_LOGO_SVG.trim());
+        }
+
+        function applyLogoToUI() {
+            const logoUri = getLogoDataUri();
+            const appLogo = document.getElementById('appHeaderLogo');
+            const printLogo = document.getElementById('printHeaderLogo');
+            if (appLogo) appLogo.src = logoUri;
+            if (printLogo) printLogo.src = logoUri;
+        }
+
+        function handleLogoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Data = e.target.result;
+                try {
+                    localStorage.setItem('kas_custom_logo_base64', base64Data);
+                    applyLogoToUI();
+                    showToast('Logo berhasil diperbarui dan disimpan secara lokal.');
+                } catch (err) {
+                    showToast('Ukuran gambar terlalu besar untuk disimpan.', true);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* =====================================================================
+           KONSTANTA & STATE APLIKASI
+           ===================================================================== */
+        const STORAGE_PREFIX = 'kas_kamis_bendahara_v2_';
+        const STEP_NOMINAL = 5000;
+
+        let activeMonthKey = '';
+        let activeModalCell = null;
+
+        let state = {
+            baseTariff: STEP_NOMINAL,
+            collectors: ['', '', '', ''],
+            dates: ['', '', '', ''],
+            members: []
+        };
+
+        /* =====================================================================
+           INISIALISASI HALAMAN
+           ===================================================================== */
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                applyLogoToUI();
+
+                const now = new Date();
+                const year = now.getFullYear();
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                activeMonthKey = `${year}-${month}`;
+
+                const monthPicker = document.getElementById('monthPicker');
+                if (monthPicker) monthPicker.value = activeMonthKey;
+
+                loadMonthData(activeMonthKey);
+                refreshSavedMonthsDropdown();
+                renderAll();
+            } catch (err) {
+                console.error('Error inisialisasi:', err);
+                showToast('Terjadi kesalahan saat memuat aplikasi.', true);
+            }
+        });
+
+        /* =====================================================================
+           PENYIMPANAN LOKAL & RENDER (SAMA SEPERTI SEBELUMNYA)
+           ===================================================================== */
+        function getStorageKey(monthKey) {
+            return `${STORAGE_PREFIX}${monthKey}`;
+        }
+
+        function createEmptyState(tariff = STEP_NOMINAL) {
+            return {
+                baseTariff: normalizeMultipleOf5000(tariff || STEP_NOMINAL, STEP_NOMINAL),
+                collectors: ['', '', '', ''],
+                dates: ['', '', '', ''],
+                members: []
+            };
+        }
+
+        function loadMonthData(monthKey) {
+            try {
+                const raw = localStorage.getItem(getStorageKey(monthKey));
+                if (!raw) {
+                    state = createEmptyState(STEP_NOMINAL);
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                state = {
+                    baseTariff: normalizeMultipleOf5000(parsed.baseTariff || STEP_NOMINAL, STEP_NOMINAL),
+                    collectors: Array.isArray(parsed.collectors) ? [
+                        parsed.collectors[0] || '',
+                        parsed.collectors[1] || '',
+                        parsed.collectors[2] || '',
+                        parsed.collectors[3] || ''
+                    ] : ['', '', '', ''],
+                    dates: Array.isArray(parsed.dates) ? [
+                        parsed.dates[0] || '',
+                        parsed.dates[1] || '',
+                        parsed.dates[2] || '',
+                        parsed.dates[3] || ''
+                    ] : ['', '', '', ''],
+                    members: Array.isArray(parsed.members) ? parsed.members.map((m, idx) => ({
+                        id: m.id || `warga_${Date.now()}_${idx}`,
+                        name: String(m.name || '').trim().toUpperCase(),
+                        amounts: Array.isArray(m.amounts) ? [
+                            toSafeNumber(m.amounts[0]),
+                            toSafeNumber(m.amounts[1]),
+                            toSafeNumber(m.amounts[2]),
+                            toSafeNumber(m.amounts[3])
+                        ] : [0, 0, 0, 0]
+                    })) : []
+                };
+            } catch (err) {
+                console.error('Gagal membaca data localStorage:', err);
+                state = createEmptyState(STEP_NOMINAL);
+                showToast('Data lama tidak valid, dibuat tabel kosong baru.', true);
+            }
+        }
+
+        function saveMonthData() {
+            try {
+                if (!activeMonthKey) return;
+                localStorage.setItem(getStorageKey(activeMonthKey), JSON.stringify(state));
+                refreshSavedMonthsDropdown();
+                const statusEl = document.getElementById('storageStatusText');
+                if (statusEl) statusEl.textContent = 'Tersimpan Otomatis';
+            } catch (err) {
+                console.error('Gagal menyimpan ke localStorage:', err);
+                showToast('Gagal menyimpan data ke penyimpanan lokal.', true);
+            }
+        }
+
+        function manualSaveNotify() {
+            saveMonthData();
+            showToast(`Data bulan ${formatMonthLabel(activeMonthKey)} berhasil disimpan.`);
+        }
+
+        function handlePeriodChange() {
+            const picked = document.getElementById('monthPicker').value;
+            if (!picked) return;
+            saveMonthData();
+            activeMonthKey = picked;
+            loadMonthData(activeMonthKey);
+            refreshSavedMonthsDropdown();
+            renderAll();
+            showToast(`Beralih ke periode ${formatMonthLabel(activeMonthKey)}.`);
+        }
+
+        function selectSavedMonth(selectedKey) {
+            if (!selectedKey || selectedKey === activeMonthKey) return;
+            saveMonthData();
+            activeMonthKey = selectedKey;
+            document.getElementById('monthPicker').value = activeMonthKey;
+            loadMonthData(activeMonthKey);
+            renderAll();
+            showToast(`Memuat arsip periode ${formatMonthLabel(activeMonthKey)}.`);
+        }
+
+        function refreshSavedMonthsDropdown() {
+            const select = document.getElementById('monthSelectorQuick');
+            if (!select) return;
+
+            const keys = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith(STORAGE_PREFIX)) {
+                    keys.push(k.replace(STORAGE_PREFIX, ''));
+                }
+            }
+            keys.sort().reverse();
+
+            select.innerHTML = '<option value="">-- Pilih Bulan Tersimpan --</option>';
+            keys.forEach((mk) => {
+                const opt = document.createElement('option');
+                opt.value = mk;
+                opt.textContent = formatMonthLabel(mk);
+                if (mk === activeMonthKey) opt.selected = true;
+                select.appendChild(opt);
+            });
+        }
+
+        function resetCurrentMonth() {
+            const label = formatMonthLabel(activeMonthKey);
+            const confirmed = window.confirm(
+                `Reset / buat baru tabel untuk periode ${label}?\nSemua nama warga dan nominal pada bulan ini akan dikosongkan.`
+            );
+            if (!confirmed) return;
+
+            state = createEmptyState(state.baseTariff);
+            saveMonthData();
+            renderAll();
+            showToast(`Tabel periode ${label} telah direset menjadi kosong.`);
+        }
+
+        /* =====================================================================
+           TAMBAH, EDIT & HAPUS WARGA
+           ===================================================================== */
+        function handleNewMemberKeydown(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                addSingleMember();
+            }
+        }
+
+        function addSingleMember() {
+            const input = document.getElementById('newMemberNameInput');
+            if (!input) return;
+
+            const cleanName = input.value.trim().toUpperCase();
+            if (!cleanName) {
+                showToast('Silakan ketik nama warga terlebih dahulu.', true);
+                input.focus();
+                return;
+            }
+
+            state.members.push({
+                id: `warga_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                name: cleanName,
+                amounts: [0, 0, 0, 0]
+            });
+
+            input.value = '';
+            input.focus();
+
+            saveMonthData();
+            renderAll();
+            showToast(`Warga "${cleanName}" ditambahkan.`);
+        }
+
+        function toggleBulkPanel(forceState) {
+            const panel = document.getElementById('bulkAddPanel');
+            if (!panel) return;
+
+            const shouldShow = typeof forceState === 'boolean'
+                ? forceState
+                : panel.style.display === 'none';
+
+            panel.style.display = shouldShow ? 'block' : 'none';
+            if (shouldShow) {
+                const ta = document.getElementById('bulkMemberTextarea');
+                if (ta) ta.focus();
+            }
+        }
+
+        function addBulkMembers() {
+            const textarea = document.getElementById('bulkMemberTextarea');
+            if (!textarea) return;
+
+            const lines = textarea.value
+                .split(/\r?\n/)
+                .map((line) => line.trim().toUpperCase())
+                .filter((line) => line.length > 0);
+
+            if (lines.length === 0) {
+                showToast('Masukkan minimal satu nama warga pada kotak teks.', true);
+                textarea.focus();
+                return;
+            }
+
+            lines.forEach((name, idx) => {
+                state.members.push({
+                    id: `warga_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+                    name,
+                    amounts: [0, 0, 0, 0]
+                });
+            });
+
+            textarea.value = '';
+            toggleBulkPanel(false);
+            saveMonthData();
+            renderAll();
+            showToast(`${lines.length} nama warga berhasil ditambahkan.`);
+        }
+
+        function updateMemberName(rowIndex, newName) {
+            if (!state.members[rowIndex]) return;
+            state.members[rowIndex].name = String(newName || '').trim().toUpperCase();
+            saveMonthData();
+        }
+
+        function deleteMember(rowIndex) {
+            const member = state.members[rowIndex];
+            if (!member) return;
+
+            const displayName = member.name || `Baris ${rowIndex + 1}`;
+            const ok = window.confirm(`Hapus "${displayName}" dari daftar warga?`);
+            if (!ok) return;
+
+            state.members.splice(rowIndex, 1);
+            saveMonthData();
+            renderAll();
+            showToast(`"${displayName}" telah dihapus.`);
+        }
+
+        /* =====================================================================
+           PENGATURAN TARIF & MODAL INPUT
+           ===================================================================== */
+        function handleBaseTariffChange() {
+            const input = document.getElementById('baseTariffInput');
+            const raw = toSafeNumber(input.value);
+            const normalized = normalizeMultipleOf5000(raw, STEP_NOMINAL);
+            state.baseTariff = normalized;
+            input.value = normalized;
+            saveMonthData();
+            updateTariffLabels();
+            showToast(`Iuran pokok per Kamis diatur menjadi Rp ${formatNumber(normalized)}.`);
+        }
+
+        function updateHeaderMeta() {
+            state.collectors = [
+                document.getElementById('collector_0').value.trim(),
+                document.getElementById('collector_1').value.trim(),
+                document.getElementById('collector_2').value.trim(),
+                document.getElementById('collector_3').value.trim()
+            ];
+            state.dates = [
+                document.getElementById('date_0').value.trim(),
+                document.getElementById('date_1').value.trim(),
+                document.getElementById('date_2').value.trim(),
+                document.getElementById('date_3').value.trim()
+            ];
+            saveMonthData();
+        }
+
+        function handleDirectAmountChange(rowIndex, kamisIndex, rawValue, inputEl) {
+            if (!state.members[rowIndex]) return;
+
+            const trimmed = String(rawValue ?? '').trim();
+            if (trimmed === '') {
+                state.members[rowIndex].amounts[kamisIndex] = 0;
+                saveMonthData();
+                recalculateTotalsOnly();
+                return;
+            }
+
+            const num = toSafeNumber(trimmed);
+            if (num < 0) {
+                showToast('Nominal tidak boleh kurang dari 0.', true);
+                inputEl.value = state.members[rowIndex].amounts[kamisIndex] || '';
+                return;
+            }
+
+            if (num % STEP_NOMINAL !== 0) {
+                const rounded = Math.round(num / STEP_NOMINAL) * STEP_NOMINAL;
+                state.members[rowIndex].amounts[kamisIndex] = rounded;
+                inputEl.value = rounded > 0 ? rounded : '';
+                showToast(`Disesuaikan ke kelipatan Rp 5.000: Rp ${formatNumber(rounded)}.`);
+            } else {
+                state.members[rowIndex].amounts[kamisIndex] = num;
+                inputEl.value = num > 0 ? num : '';
+            }
+
+            saveMonthData();
+            recalculateTotalsOnly();
+        }
+
+        function openAmountModal(rowIndex, kamisIndex) {
+            const member = state.members[rowIndex];
+            if (!member) return;
+
+            activeModalCell = { rowIndex, kamisIndex };
+            const currentAmount = toSafeNumber(member.amounts[kamisIndex]);
+            const tglText = state.dates[kamisIndex] ? ` (${state.dates[kamisIndex]})` : '';
+            const penarikText = state.collectors[kamisIndex] ? ` • Penarik: ${state.collectors[kamisIndex]}` : '';
+
+            document.getElementById('amountModalTitle').textContent = member.name || `Warga #${rowIndex + 1}`;
+            document.getElementById('amountModalSubtitle').textContent = `Kamis ${kamisIndex + 1}${tglText}${penarikText}`;
+
+            const amountInput = document.getElementById('modalAmountInput');
+            amountInput.value = currentAmount;
+            amountInput.step = STEP_NOMINAL;
+
+            document.getElementById('amountModal').classList.add('open');
+            setTimeout(() => {
+                amountInput.focus();
+                amountInput.select();
+            }, 40);
+        }
+
+        function closeAmountModal() {
+            document.getElementById('amountModal').classList.remove('open');
+            activeModalCell = null;
+        }
+
+        function setQuickAmount(val) {
+            document.getElementById('modalAmountInput').value = toSafeNumber(val);
+        }
+
+        function handleModalAmountKeydown(event) {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                saveAmountFromModal();
+            } else if (event.key === 'Escape') {
+                closeAmountModal();
+            }
+        }
+
+        function saveAmountFromModal() {
+            if (!activeModalCell) return;
+            const { rowIndex, kamisIndex } = activeModalCell;
+            if (!state.members[rowIndex]) return;
+
+            const raw = toSafeNumber(document.getElementById('modalAmountInput').value);
+            if (raw < 0) {
+                showToast('Nominal tidak boleh negatif.', true);
+                return;
+            }
+
+            let finalAmount = raw;
+            if (raw % STEP_NOMINAL !== 0) {
+                finalAmount = Math.round(raw / STEP_NOMINAL) * STEP_NOMINAL;
+                showToast(`Dibulatkan ke kelipatan Rp 5.000: Rp ${formatNumber(finalAmount)}.`);
+            }
+
+            state.members[rowIndex].amounts[kamisIndex] = finalAmount;
+            saveMonthData();
+            closeAmountModal();
+            renderAll();
+        }
+
+        /* =====================================================================
+           RENDER TABEL & HETUNGAN AUTO
+           ===================================================================== */
+        function renderAll() {
+            document.getElementById('baseTariffInput').value = state.baseTariff;
+            updateTariffLabels();
+
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`collector_${i}`).value = state.collectors[i] || '';
+                document.getElementById(`date_${i}`).value = state.dates[i] || '';
+            }
+
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            if (state.members.length === 0) {
+                const emptyTr = document.createElement('tr');
+                emptyTr.innerHTML = `
+                    <td colspan="8" class="empty-row-cell">
+                        Tabel masih kosong. Gunakan form <strong>Tambah Warga</strong> untuk memasukkan nama warga.
+                    </td>
+                `;
+                tbody.appendChild(emptyTr);
+            } else {
+                state.members.forEach((member, rIdx) => {
+                    const tr = document.createElement('tr');
+                    tr.dataset.rowIndex = rIdx;
+
+                    const tdNo = document.createElement('td');
+                    tdNo.className = 'td-no';
+                    tdNo.textContent = String(rIdx + 1);
+                    tr.appendChild(tdNo);
+
+                    const tdName = document.createElement('td');
+                    const nameInput = document.createElement('input');
+                    nameInput.type = 'text';
+                    nameInput.className = 'member-name-input';
+                    nameInput.value = member.name || '';
+                    nameInput.placeholder = 'NAMA WARGA';
+                    nameInput.addEventListener('change', (e) => updateMemberName(rIdx, e.target.value));
+                    tdName.appendChild(nameInput);
+                    tr.appendChild(tdName);
+
+                    let rowSum = 0;
+                    for (let kIdx = 0; kIdx < 4; kIdx++) {
+                        const val = toSafeNumber(member.amounts[kIdx]);
+                        rowSum += val;
+
+                        const tdKamis = document.createElement('td');
+                        tdKamis.className = 'td-kamis';
+                        tdKamis.title = 'Klik sel untuk tombol cepat Rp 5.000 atau ketik langsung';
+                        tdKamis.addEventListener('click', (e) => {
+                            if (e.target.tagName.toLowerCase() === 'input') return;
+                            openAmountModal(rIdx, kIdx);
+                        });
+
+                        const wrap = document.createElement('div');
+                        wrap.className = 'kamis-cell-wrap';
+
+                        const rpSpan = document.createElement('span');
+                        rpSpan.className = 'rp-prefix';
+                        rpSpan.textContent = val > 0 ? 'Rp' : '';
+                        rpSpan.id = `rp_prefix_${rIdx}_${kIdx}`;
+
+                        const amtInput = document.createElement('input');
+                        amtInput.type = 'number';
+                        amtInput.className = 'amount-input';
+                        amtInput.id = `amt_input_${rIdx}_${kIdx}`;
+                        amtInput.step = STEP_NOMINAL;
+                        amtInput.min = 0;
+                        amtInput.placeholder = '-';
+                        amtInput.value = val > 0 ? String(val) : '';
+
+                        amtInput.addEventListener('change', (e) => {
+                            handleDirectAmountChange(rIdx, kIdx, e.target.value, amtInput);
+                        });
+
+                        wrap.appendChild(rpSpan);
+                        wrap.appendChild(amtInput);
+                        tdKamis.appendChild(wrap);
+                        tr.appendChild(tdKamis);
+                    }
+
+                    const tdRowTotal = document.createElement('td');
+                    tdRowTotal.className = 'td-row-total';
+                    tdRowTotal.id = `row_total_${rIdx}`;
+                    tdRowTotal.textContent = `Rp ${formatNumber(rowSum)}`;
+                    tr.appendChild(tdRowTotal);
+
+                    const tdDelete = document.createElement('td');
+                    tdDelete.className = 'td-aksi no-print';
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'btn-danger-ghost';
+                    delBtn.textContent = 'Hapus';
+                    delBtn.addEventListener('click', () => deleteMember(rIdx));
+                    tdDelete.appendChild(delBtn);
+                    tr.appendChild(tdDelete);
+
+                    tbody.appendChild(tr);
+                });
+            }
+
+            recalculateTotalsOnly();
+        }
+
+        function recalculateTotalsOnly() {
+            const colTotals = [0, 0, 0, 0];
+            let grandTotal = 0;
+
+            state.members.forEach((member, rIdx) => {
+                let rowSum = 0;
+                for (let kIdx = 0; kIdx < 4; kIdx++) {
+                    const val = toSafeNumber(member.amounts[kIdx]);
+                    rowSum += val;
+                    colTotals[kIdx] += val;
+
+                    const prefixEl = document.getElementById(`rp_prefix_${rIdx}_${kIdx}`);
+                    const inputEl = document.getElementById(`amt_input_${rIdx}_${kIdx}`);
+                    if (prefixEl) prefixEl.textContent = val > 0 ? 'Rp' : '';
+                    if (inputEl && document.activeElement !== inputEl) {
+                        inputEl.value = val > 0 ? String(val) : '';
+                    }
+                }
+                grandTotal += rowSum;
+
+                const rowTotalEl = document.getElementById(`row_total_${rIdx}`);
+                if (rowTotalEl) rowTotalEl.textContent = `Rp ${formatNumber(rowSum)}`;
+            });
+
+            for (let kIdx = 0; kIdx < 4; kIdx++) {
+                const sumEl = document.getElementById(`sumKamis_${kIdx}`);
+                if (sumEl) sumEl.textContent = `Rp ${formatNumber(colTotals[kIdx])}`;
+            }
+
+            document.getElementById('grandTotalDisplay').textContent = `Rp ${formatNumber(grandTotal)}`;
+            document.getElementById('statGrandTotal').textContent = `Rp ${formatNumber(grandTotal)}`;
+            document.getElementById('statMemberCount').textContent = `${state.members.length} Orang`;
+            document.getElementById('printPeriodLabel').textContent = 
+                `LAPORAN PENCATATAN IURAN KAS MINGGUAN (HARI KAMIS) • PERIODE: ${formatMonthLabel(activeMonthKey).toUpperCase()}`;
+        }
+
+        function updateTariffLabels() {
+            const target4x = state.baseTariff * 4;
+            document.getElementById('statBaseTariff').textContent = `Rp ${formatNumber(state.baseTariff)}`;
+            document.getElementById('headerTariffHint').textContent = formatNumber(state.baseTariff);
+            document.getElementById('headerTarget4x').textContent = formatNumber(target4x);
+        }
+
+        /* =====================================================================
+           CETAK & EXPORT PDF
+           ===================================================================== */
+        function openPrintModal() {
+            document.getElementById('printModal').classList.add('open');
+        }
+
+        function closePrintModal() {
+            document.getElementById('printModal').classList.remove('open');
+        }
+
+        function triggerPrint() {
+            const paperSize = document.getElementById('paperSizeSelect').value;
+            const orientation = document.getElementById('orientationSelect').value;
+
+            let cssPageSize = 'A4';
+            if (paperSize === 'F4') cssPageSize = '215mm 330mm';
+            else if (paperSize === 'Letter') cssPageSize = 'letter';
+            else if (paperSize === 'Legal') cssPageSize = 'legal';
+
+            let dynamicStyle = document.getElementById('dynamicPrintPageStyle');
+            if (!dynamicStyle) {
+                dynamicStyle = document.createElement('style');
+                dynamicStyle.id = 'dynamicPrintPageStyle';
+                document.head.appendChild(dynamicStyle);
+            }
+
+            dynamicStyle.textContent = `
+                @media print {
+                    @page {
+                        size: ${cssPageSize} ${orientation};
+                        margin: 10mm;
+                    }
+                }
+            `;
+
+            closePrintModal();
+
+            setTimeout(() => {
+                window.print();
+            }, 180);
+        }
+
+        /* =====================================================================
+           UTILITAS FORMAT & NOTIFIKASI
+           ===================================================================== */
+        function toSafeNumber(val) {
+            const n = Number(val);
+            return Number.isFinite(n) ? Math.floor(n) : 0;
+        }
+
+        function normalizeMultipleOf5000(val, fallback) {
+            const n = toSafeNumber(val);
+            if (n <= 0) return fallback;
+            const mult = Math.round(n / STEP_NOMINAL) * STEP_NOMINAL;
+            return mult > 0 ? mult : fallback;
+        }
+
+        function formatNumber(num) {
+            return toSafeNumber(num).toLocaleString('id-ID');
+        }
+
+        function formatMonthLabel(monthKey) {
+            if (!monthKey || !/^\d{4}-\d{2}$/.test(monthKey)) return monthKey || '-';
+            const [y, m] = monthKey.split('-').map(Number);
+            const months = [
+                'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+            ];
+            return `${months[m - 1] || m} ${y}`;
+        }
+
+        let toastTimer = null;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastBanner');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.toggle('error', Boolean(isError));
+            toast.classList.add('show');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2800);
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.id === 'amountModal') closeAmountModal();
+            else if (e.target.id === 'printModal') closePrintModal();
+        });
+    </script>
+</body>
+</html>
+```
